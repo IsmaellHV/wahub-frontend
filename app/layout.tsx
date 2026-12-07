@@ -4,11 +4,22 @@ import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
 import { ThemeProvider } from '@shared/UI/ThemeProvider';
 import { I18nProvider } from '@shared/i18n/I18nProvider';
+import { LANDING_URL, SEO, SITE_ORIGIN } from '@shared/seo/site';
 import '../styles/globals.css';
 
 export const metadata: Metadata = {
-  title: 'waHub — WhatsApp + AI for builders',
-  description: 'Connect WhatsApp numbers, plug in AI agents, automate replies. Built for agencies and developers.',
+  metadataBase: new URL(SITE_ORIGIN),
+  title: SEO.title,
+  description: SEO.description,
+  openGraph: {
+    type: 'website',
+    siteName: 'waHub',
+    url: LANDING_URL,
+    title: SEO.title,
+    description: SEO.description,
+    images: [{ url: SEO.image, width: 1200, height: 630, alt: SEO.imageAlt }],
+  },
+  twitter: { card: 'summary_large_image', title: SEO.title, description: SEO.description, images: [SEO.image] },
 };
 
 // Inline boot script — corre ANTES de hydrate React. Lee cookie + localStorage
